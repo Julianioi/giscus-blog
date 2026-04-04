@@ -1,0 +1,214 @@
+/*
+ * Giscus Theme ✦ Julianioi Blog (Flat & Legible - LIGHT)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 字体与圆角 */
+  --font-family-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  --border-radius-main: 16px;
+  --border-radius-btn: 10px;
+
+  /* --- 明亮模式配色 --- */
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: rgba(255, 255, 255, 0.95);
+  --color-canvas-inset: #f1f5f9;
+  --color-canvas-subtle: #e2e8f0;
+
+  --color-fg-default: #0f172a;
+  --color-fg-muted: #475569;
+  --color-fg-subtle: #64748b;
+  --color-fg-on-emphasis: #ffffff;
+
+  --color-border-default: rgba(0, 0, 0, 0.08);
+  --color-border-muted: rgba(0, 0, 0, 0.04);
+
+  --color-accent-fg: #059669;
+  --color-accent-emphasis: #059669;
+  --color-accent-subtle: rgba(5, 150, 105, 0.1);
+
+  --color-btn-text: #0f172a;
+  --color-btn-bg: rgba(0, 0, 0, 0.03);
+  --color-btn-border: rgba(0, 0, 0, 0.08);
+  --color-btn-hover-bg: rgba(0, 0, 0, 0.06);
+  --color-btn-hover-border: #059669;
+
+  --color-btn-primary-bg: #059669;
+  --color-btn-primary-border: #059669;
+
+  --color-input-bg: rgba(241, 245, 249, 0.8);
+  --btn-gradient: linear-gradient(135deg, #059669, #0891b2, #0ea5e9);
+}
+
+/* ============================================================
+   UI COMPONENT STYLING
+   ============================================================ */
+
+main { background: transparent !important; }
+.gsc-main { font-family: var(--font-family-sans) !important; }
+
+.gsc-comment-box {
+  background: var(--color-canvas-overlay) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--border-radius-main) !important;
+  box-shadow: none !important;
+  margin-bottom: 2rem;
+  transition: border-color 200ms ease;
+}
+
+.gsc-comment-box:focus-within { border-color: var(--color-accent-fg) !important; }
+
+.gsc-comment-box-textarea {
+  background: var(--color-input-bg) !important;
+  color: var(--color-fg-default) !important;
+  font-family: var(--font-family-sans) !important;
+  font-size: 0.95rem !important;
+  padding: 1.25rem !important;
+  border: none !important;
+  line-height: 1.7 !important;
+  min-height: 120px !important;
+}
+
+.gsc-comment-box-textarea::placeholder { color: var(--color-fg-subtle) !important; }
+
+.gsc-comment-box-tabs {
+  background: transparent !important;
+  border-bottom: 1px solid var(--color-border-muted) !important;
+  padding: 0 16px !important;
+}
+
+.gsc-comment-box-tabs button {
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  padding: 12px 16px !important;
+  color: var(--color-fg-muted) !important;
+  transition: color 150ms ease !important;
+}
+
+.gsc-comment-box-tabs button[aria-selected="true"] {
+  color: var(--color-fg-default) !important;
+  box-shadow: inset 0 -2px var(--color-accent-fg) !important;
+}
+
+.gsc-comment-box-bottom {
+  background: transparent !important;
+  border-top: 1px solid var(--color-border-muted) !important;
+  padding: 12px 20px !important;
+}
+
+.gsc-comment-box-bottom .btn-primary {
+  background: var(--color-btn-primary-bg) !important;
+  background-image: var(--btn-gradient) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--border-radius-btn) !important;
+  font-weight: 600 !important;
+  padding: 8px 20px !important;
+  box-shadow: none !important;
+  transition: opacity 200ms ease !important;
+}
+
+.gsc-comment-box-bottom .btn-primary:hover:not(:disabled) { opacity: 0.85; }
+
+.gsc-comment {
+  background: var(--color-canvas-overlay) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--border-radius-main) !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: none !important;
+  transition: border-color 200ms ease !important;
+}
+
+.gsc-comment:hover { border-color: var(--color-accent-subtle) !important; }
+
+.gsc-comment-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--color-border-muted) !important;
+  padding: 12px 20px !important;
+}
+
+.gsc-comment-author-avatar img {
+  border-radius: 50% !important;
+  border: 1.5px solid var(--color-border-default) !important;
+}
+
+.gsc-comment-content {
+  padding: 20px !important;
+  font-size: 1.05rem !important;
+  line-height: 1.8 !important;
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-content pre {
+  background: var(--color-canvas-inset) !important;
+  border-radius: var(--border-radius-btn) !important;
+  border: 1px solid var(--color-border-default) !important;
+  padding: 1rem !important;
+}
+
+.gsc-comment-content code {
+  font-family: var(--font-family-mono) !important;
+  background: var(--color-accent-subtle) !important;
+  color: var(--color-accent-fg) !important;
+  padding: 0.2em 0.4em !important;
+  border-radius: 6px !important;
+}
+
+.gsc-comment-content blockquote {
+  background: var(--color-canvas-subtle) !important;
+  border-left: 4px solid var(--color-accent-fg) !important;
+  border-radius: 4px !important;
+  padding: 1rem !important;
+  color: var(--color-fg-muted) !important;
+}
+
+.gsc-reactions-button {
+  background: var(--color-btn-bg) !important;
+  border-radius: var(--border-radius-btn) !important;
+  border: 1px solid var(--color-border-default) !important;
+  padding: 4px 12px !important;
+  color: var(--color-fg-muted) !important;
+}
+
+.gsc-reactions-button:hover {
+  border-color: var(--color-accent-fg) !important;
+  color: var(--color-accent-fg) !important;
+}
+
+.gsc-reply-link {
+  color: var(--color-accent-fg) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+.gsc-reply-link:hover { text-decoration: underline !important; }
+
+.gsc-replies {
+  margin-top: 1rem !important;
+  border-left: 2px solid var(--color-border-default) !important;
+  padding-left: 1rem !important;
+}
+
+.gsc-loading {
+  display: flex !important;
+  justify-content: center !important;
+  padding: 3rem !important;
+}
+
+.gsc-loading::after {
+  content: "";
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-canvas-inset);
+  border-top-color: var(--color-accent-fg);
+  border-radius: 50%;
+  animation: elite-spin 0.8s linear infinite;
+}
+
+@keyframes elite-spin { to { transform: rotate(360deg); } }
