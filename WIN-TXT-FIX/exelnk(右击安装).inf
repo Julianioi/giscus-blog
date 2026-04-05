@@ -1,0 +1,18 @@
+[Version]
+Signature="$chicago$"
+
+[DefaultInstall]
+DelReg=DelExts
+AddReg=FixReg
+
+[DelExts]
+HKCU,"SOFTWARE\Classes\.exe"
+HKCU,"SOFTWARE\Classes\.lnk"
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.exe"
+HKCU,"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.lnk"
+
+[FixReg]
+HKCR,".exe",,0,"exefile"
+HKCR,".lnk",,0,"lnkfile"
+HKCR,"exefile\shell\open\command",,0,"""%1"" %*"
+HKCR,"exefile\shell\open\command","IsolatedCommand",0,"""%1"" %*"
